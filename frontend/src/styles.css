@@ -1,0 +1,39 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #131a22;
+  --line: #223040;
+  --ink: #e8eef4;
+  --mut: #8aa0b2;
+  --accent: #29e0c8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.brand small { color: var(--mut); font-weight: 400; font-size: 13px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px var(--accent); }
+.tabs { display: flex; gap: 8px; margin: 20px 0; }
+.tabs button { background: transparent; color: var(--mut); border: 1px solid var(--line);
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.tabs button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.card h2 { margin: 0 0 16px; font-size: 17px; }
+label { display: block; margin: 12px 0 6px; color: var(--mut); font-size: 13px; }
+input { width: 100%; background: #0e141b; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; }
+input[type="file"] { padding: 8px; }
+.primary { margin-top: 18px; width: 100%; background: var(--accent); color: var(--bg);
+  border: 0; border-radius: 10px; padding: 12px; font-weight: 700; cursor: pointer; }
+.primary:disabled { opacity: .6; cursor: default; }
+.status { margin-top: 14px; color: var(--mut); }
+.ok { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.ok a { color: var(--accent); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+.small { font-size: 12px; color: var(--mut); }
+.badge { display: inline-block; padding: 6px 14px; border-radius: 8px; font-weight: 700; }
+.badge.yes { background: rgba(41,224,200,.15); color: var(--accent); }
+.badge.no { background: rgba(255,120,120,.12); color: #ff9a9a; }
+footer { margin-top: 24px; color: var(--mut); font-size: 12px; text-align: center; }

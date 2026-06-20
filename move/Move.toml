@@ -1,0 +1,13 @@
+[package]
+name = "proofmint"
+# If `2024.beta` errors on your toolchain, change it to `2024`.
+edition = "2024.beta"
+
+[dependencies]
+# Pulled automatically when you run `sui move build`. The Sui CLI also ships a
+# bundled framework, so on recent CLIs you can delete this whole [dependencies]
+# section and it will still build.
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/testnet" }
+
+[addresses]
+proofmint = "0x0"

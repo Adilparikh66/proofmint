@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ProofMint — core demo</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#131a22;--line:#223040;--ink:#e8eef4;--mut:#8aa0b2;--accent:#29e0c8}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+  .wrap{max-width:600px;margin:0 auto;padding:32px 16px}
+  h1{font-size:22px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  p.mut{color:var(--mut)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+  input[type=file]{width:100%;color:var(--ink)}
+  button{margin-top:14px;width:100%;background:var(--accent);color:var(--bg);border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6}
+  .row{margin-top:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  .k{color:var(--mut)}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="dot"></span> ProofMint — core demo</h1>
+  <p class="mut">No wallet, no install. This proves the two hard parts work:
+  it computes a SHA-256 fingerprint of your file in the browser and stores the
+  file on the free Walrus testnet. The full app adds the on-chain registration.</p>
+
+  <div class="card">
+    <input id="file" type="file" />
+    <button id="go">Hash + upload to Walrus</button>
+    <div id="out"></div>
+  </div>
+</div>
+
+<script>
+const PUBLISHER = "https://publisher.walrus-testnet.walrus.space";
+const AGGREGATOR = "https://aggregator.walrus-testnet.walrus.space";
+
+const out = document.getElementById("out");
+const btn = document.getElementById("go");
+
+async function sha256Hex(buf){
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+btn.onclick = async () => {
+  const f = document.getElementById("file").files[0];
+  if(!f){ out.innerHTML = '<p class="mut">Choose a file first.</p>'; return; }
+  btn.disabled = true; out.innerHTML = '<p class="mut">Hashing…</p>';
+  try{
+    const buf = await f.arrayBuffer();
+    const hex = await sha256Hex(buf);
+    out.innerHTML = '<p class="mut">Uploading to Walrus…</p>';
+    const res = await fetch(PUBLISHER + "/v1/blobs?epochs=5", { method:"PUT", body:f });
+    if(!res.ok) throw new Error(res.status + " " + res.statusText);
+    const j = await res.json();
+    const blobId = j.newlyCreated?.blobObject?.blobId ?? j.alreadyCertified?.blobId ?? "?";
+    out.innerHTML =
+      '<div class="row"><span class="k">sha-256:</span> '+hex+'</div>'+
+      '<div class="row"><span class="k">walrus blobId:</span> '+blobId+'</div>'+
+      '<div class="row"><a href="'+AGGREGATOR+'/v1/blobs/'+blobId+'" target="_blank">open stored file ↗</a></div>';
+  }catch(e){
+    out.innerHTML = '<p class="mut">Error: '+e.message+
+      '. If this is a CORS/network error, run it from a local web server or use the full app.</p>';
+  }finally{ btn.disabled = false; }
+};
+</script>
+</body>
+</html>

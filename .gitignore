@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# frontend build output
+frontend/dist/
+dist/
+
+# move build output
+move/build/
+
+# env & secrets — never commit keys or seed phrases
+.env
+.env.*
+*.keystore
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/
